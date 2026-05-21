@@ -35,13 +35,16 @@ struct MovementsView: View {
     private var content: some View {
         switch viewModel.loadState {
         case .idle, .loading:
-            ProgressView("Cargando movimientos…")
+            LoadingStateView(message: "Cargando movimientos…")
         case .failed(let message):
-            retryableMessage(message)
+            ErrorStateView(message: message) {
+                Task { await viewModel.loadInitial() }
+            }
         case .loaded:
             if viewModel.isEmpty {
-                Text("No hay movimientos para mostrar.")
-                    .foregroundStyle(.secondary)
+                EmptyStateView(
+                    title: "Sin movimientos",
+                    message: "No hay movimientos para el filtro seleccionado.")
             } else {
                 movementsList
             }
@@ -88,18 +91,5 @@ struct MovementsView: View {
         .refreshable {
             await viewModel.refresh()
         }
-    }
-
-    private func retryableMessage(_ message: String) -> some View {
-        VStack(spacing: 16) {
-            Text(message)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-            Button("Reintentar") {
-                Task { await viewModel.loadInitial() }
-            }
-            .buttonStyle(.borderedProminent)
-        }
-        .padding(32)
     }
 }

@@ -19,20 +19,13 @@ struct MovementDetailView: View {
     private var content: some View {
         switch viewModel.state {
         case .loading:
-            ProgressView("Cargando detalle…")
+            LoadingStateView(message: "Cargando detalle…")
         case .loaded(let detail):
             detailList(detail)
         case .failed(let message):
-            VStack(spacing: 16) {
-                Text(message)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
-                Button("Reintentar") {
-                    Task { await viewModel.load() }
-                }
-                .buttonStyle(.borderedProminent)
+            ErrorStateView(message: message) {
+                Task { await viewModel.load() }
             }
-            .padding(32)
         }
     }
 
