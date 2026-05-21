@@ -8,6 +8,13 @@ enum MovementDirection: String {
     case debito = "Debito"
 }
 
+extension MovementDirection {
+    /// Crea el sentido desde su valor textual; si no se reconoce, usa débito.
+    init(safeRawValue raw: String) {
+        self = MovementDirection(rawValue: raw) ?? .debito
+    }
+}
+
 /// Bucket de agrupación por fecha, calculado por el backend (regla D1).
 struct MovementGroup: Equatable {
     /// Clave de orden: 0 = Hoy, 1 = Esta semana … (mayor = más antiguo).

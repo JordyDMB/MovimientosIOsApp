@@ -84,26 +84,24 @@ final class MovementsViewModel {
     /// Carga el primer bloque de movimientos (últimos 30 días por defecto).
     func loadInitial() async {
         loadState = .loading
-        do {
-            let result = try await fetchPage(1)
-            movements = result.items
-            currentPage = result.currentPage
-            hasMore = result.hasMore
-            loadState = .loaded
-        } catch {
-            loadState = .failed(message: userFacingMessage(for: error))
-        }
+        await reloadFromFirstPage()
     }
 
     /// Recarga desde la primera página sin ocultar la lista (pull to refresh).
     func refresh() async {
+        await reloadFromFirstPage()
+        refreshArchived()
+    }
+
+    /// Pide la primera página y reemplaza la lista. Lógica compartida por la
+    /// carga inicial y el pull to refresh.
+    private func reloadFromFirstPage() async {
         do {
             let result = try await fetchPage(1)
             movements = result.items
             currentPage = result.currentPage
             hasMore = result.hasMore
             loadState = .loaded
-            refreshArchived()
         } catch {
             loadState = .failed(message: userFacingMessage(for: error))
         }

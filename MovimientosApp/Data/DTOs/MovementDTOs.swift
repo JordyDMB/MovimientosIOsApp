@@ -49,7 +49,7 @@ extension MovementDTO {
             amount: amount,
             currency: currency,
             status: status,
-            direction: MovementDirection(rawValue: direction) ?? .debito,
+            direction: MovementDirection(safeRawValue: direction),
             group: MovementGroup(key: groupKey, label: groupLabel))
     }
 }
@@ -66,6 +66,6 @@ extension MovementDetailDTO {
             amount: amount,
             currency: currency,
             status: status,
-            direction: MovementDirection(rawValue: direction) ?? .debito)
+            direction: MovementDirection(safeRawValue: direction))
     }
 }

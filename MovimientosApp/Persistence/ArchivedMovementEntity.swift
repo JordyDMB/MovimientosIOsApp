@@ -30,7 +30,7 @@ extension ArchivedMovementEntity {
             amount: amount.decimalValue,
             currency: currency,
             status: status,
-            direction: MovementDirection(rawValue: direction) ?? .debito,
+            direction: MovementDirection(safeRawValue: direction),
             group: MovementGroup(key: Int(groupKey), label: groupLabel))
     }
 }
