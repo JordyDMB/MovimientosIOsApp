@@ -7,9 +7,7 @@ struct RootView: View {
 
     var body: some View {
         if isAuthenticated {
-            // Placeholder temporal — la pantalla de movimientos se construye en FE-05.
-            Text("Movimientos")
-                .font(.largeTitle)
+            MovementsView()
         } else {
             AuthenticationView(onAuthenticated: { isAuthenticated = true })
         }
