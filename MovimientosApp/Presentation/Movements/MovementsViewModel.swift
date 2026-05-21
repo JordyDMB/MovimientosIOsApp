@@ -28,6 +28,10 @@ final class MovementsViewModel {
     /// Filtro de visualización seleccionado.
     var selectedFilter: MovementFilter = .todos
 
+    /// Rango de fechas del filtro (botón Calendario). `nil` = últimos 30 días.
+    private(set) var dateFrom: Date?
+    private(set) var dateTo: Date?
+
     /// Ids de los movimientos archivados localmente.
     private(set) var archivedIDs: Set<Int> = []
     /// Snapshots de los movimientos archivados (fuente del tab "Archivados").
@@ -138,6 +142,20 @@ final class MovementsViewModel {
         refreshArchived()
     }
 
+    /// Aplica un rango de fechas y recarga la lista.
+    func applyDateRange(from: Date, to: Date) async {
+        dateFrom = from
+        dateTo = to
+        await loadInitial()
+    }
+
+    /// Quita el rango de fechas (vuelve al comportamiento por defecto) y recarga.
+    func clearDateRange() async {
+        dateFrom = nil
+        dateTo = nil
+        await loadInitial()
+    }
+
     /// Relee desde Core Data la lista y los ids de archivados.
     private func refreshArchived() {
         archivedMovements = archiveStore.archivedMovements()
@@ -161,6 +179,8 @@ final class MovementsViewModel {
             query: MovementsQuery(
                 page: page,
                 pageSize: pageSize,
+                dateFrom: dateFrom,
+                dateTo: dateTo,
                 search: trimmed.isEmpty ? nil : trimmed))
     }
 

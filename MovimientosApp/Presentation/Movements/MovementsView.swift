@@ -3,6 +3,7 @@ import SwiftUI
 /// Pantalla principal: lista de movimientos paginada con scroll infinito.
 struct MovementsView: View {
     @State private var viewModel = MovementsViewModel()
+    @State private var showingDatePicker = false
 
     var body: some View {
         @Bindable var viewModel = viewModel
@@ -22,6 +23,33 @@ struct MovementsView: View {
             .navigationTitle("Movimientos")
             .navigationDestination(for: Int.self) { movementID in
                 MovementDetailView(movementID: movementID)
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        viewModel.selectedFilter = .archivados
+                    } label: {
+                        Label("Archivo", systemImage: "archivebox")
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showingDatePicker = true
+                    } label: {
+                        Label("Calendario", systemImage: "calendar")
+                    }
+                }
+            }
+            .sheet(isPresented: $showingDatePicker) {
+                DateRangePickerSheet(
+                    initialFrom: viewModel.dateFrom,
+                    initialTo: viewModel.dateTo,
+                    onApply: { from, to in
+                        Task { await viewModel.applyDateRange(from: from, to: to) }
+                    },
+                    onClear: {
+                        Task { await viewModel.clearDateRange() }
+                    })
             }
         }
         .task {
