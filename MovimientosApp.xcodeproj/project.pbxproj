@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		B60938262FBEA5E5000BCE66 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B60937662FBE83B7000BCE66 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B609376D2FBE83B7000BCE66;
+			remoteInfo = MovimientosApp;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		B609376E2FBE83B7000BCE66 /* MovimientosApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovimientosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B60938222FBEA5E5000BCE66 /* MovimientosAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MovimientosAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = MovimientosApp;
 			sourceTree = "<group>";
 		};
+		B60938232FBEA5E5000BCE66 /* MovimientosAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MovimientosAppTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		B609376B2FBE83B7000BCE66 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B609381F2FBEA5E5000BCE66 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				B60937702FBE83B7000BCE66 /* MovimientosApp */,
+				B60938232FBEA5E5000BCE66 /* MovimientosAppTests */,
 				B609376F2FBE83B7000BCE66 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				B609376E2FBE83B7000BCE66 /* MovimientosApp.app */,
+				B60938222FBEA5E5000BCE66 /* MovimientosAppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = B609376E2FBE83B7000BCE66 /* MovimientosApp.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B60938212FBEA5E5000BCE66 /* MovimientosAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B60938282FBEA5E5000BCE66 /* Build configuration list for PBXNativeTarget "MovimientosAppTests" */;
+			buildPhases = (
+				B609381E2FBEA5E5000BCE66 /* Sources */,
+				B609381F2FBEA5E5000BCE66 /* Frameworks */,
+				B60938202FBEA5E5000BCE66 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B60938272FBEA5E5000BCE66 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B60938232FBEA5E5000BCE66 /* MovimientosAppTests */,
+			);
+			name = MovimientosAppTests;
+			packageProductDependencies = (
+			);
+			productName = MovimientosAppTests;
+			productReference = B60938222FBEA5E5000BCE66 /* MovimientosAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					B609376D2FBE83B7000BCE66 = {
 						CreatedOnToolsVersion = 26.5;
+					};
+					B60938212FBEA5E5000BCE66 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = B609376D2FBE83B7000BCE66;
 					};
 				};
 			};
@@ -100,12 +152,20 @@
 			projectRoot = "";
 			targets = (
 				B609376D2FBE83B7000BCE66 /* MovimientosApp */,
+				B60938212FBEA5E5000BCE66 /* MovimientosAppTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		B609376C2FBE83B7000BCE66 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B60938202FBEA5E5000BCE66 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +182,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B609381E2FBEA5E5000BCE66 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B60938272FBEA5E5000BCE66 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B609376D2FBE83B7000BCE66 /* MovimientosApp */;
+			targetProxy = B60938262FBEA5E5000BCE66 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		B60937772FBE83B9000BCE66 /* Debug */ = {
@@ -308,6 +383,48 @@
 			};
 			name = Release;
 		};
+		B60938292FBEA5E5000BCE66 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = intern.MovimientosAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MovimientosApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MovimientosApp";
+			};
+			name = Debug;
+		};
+		B609382A2FBEA5E5000BCE66 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = intern.MovimientosAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MovimientosApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MovimientosApp";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -325,6 +442,15 @@
 			buildConfigurations = (
 				B609377A2FBE83B9000BCE66 /* Debug */,
 				B609377B2FBE83B9000BCE66 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B60938282FBEA5E5000BCE66 /* Build configuration list for PBXNativeTarget "MovimientosAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B60938292FBEA5E5000BCE66 /* Debug */,
+				B609382A2FBEA5E5000BCE66 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
