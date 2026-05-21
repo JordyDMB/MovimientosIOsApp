@@ -54,6 +54,17 @@ struct MovementsView: View {
                             .onAppear {
                                 Task { await viewModel.loadNextPageIfNeeded(currentItem: movement) }
                             }
+                            .swipeActions(edge: .trailing) {
+                                Button {
+                                    viewModel.toggleArchive(movement)
+                                } label: {
+                                    Label(
+                                        viewModel.isArchived(movement) ? "Desarchivar" : "Archivar",
+                                        systemImage: viewModel.isArchived(movement)
+                                            ? "tray.and.arrow.up" : "archivebox")
+                                }
+                                .tint(viewModel.isArchived(movement) ? .orange : .blue)
+                            }
                     }
                 }
             }

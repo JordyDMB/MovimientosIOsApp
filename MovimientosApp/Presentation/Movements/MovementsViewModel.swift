@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// Estado y lógica de la pantalla de movimientos: carga inicial, paginación,
-/// scroll infinito y búsqueda.
+/// scroll infinito, búsqueda y archivado.
 @Observable
 final class MovementsViewModel {
     /// Estado de la carga principal de la lista.
@@ -28,6 +28,9 @@ final class MovementsViewModel {
     /// Filtro de visualización seleccionado (la lógica de cruce se aplica en FE-11).
     var selectedFilter: MovementFilter = .todos
 
+    /// Ids de los movimientos archivados localmente.
+    private(set) var archivedIDs: Set<Int> = []
+
     private let pageSize = 20
     /// Cuántos items antes del final disparan la carga de la siguiente página.
     private let prefetchThreshold = 5
@@ -36,9 +39,15 @@ final class MovementsViewModel {
     private var hasMore = false
     private var searchTask: Task<Void, Never>?
     private let repository: MovementRepositoryProtocol
+    private let archiveStore: ArchivedMovementStoring
 
-    init(repository: MovementRepositoryProtocol = MovementRemoteRepository()) {
+    init(
+        repository: MovementRepositoryProtocol = MovementRemoteRepository(),
+        archiveStore: ArchivedMovementStoring = ArchivedMovementStore()
+    ) {
         self.repository = repository
+        self.archiveStore = archiveStore
+        self.archivedIDs = archiveStore.archivedIDs()
     }
 
     /// `true` cuando la carga terminó correctamente y no hay movimientos.
@@ -81,6 +90,21 @@ final class MovementsViewModel {
         } catch {
             // Se conserva lo ya cargado; el siguiente desplazamiento reintenta.
         }
+    }
+
+    /// Indica si un movimiento está archivado.
+    func isArchived(_ movement: Movement) -> Bool {
+        archivedIDs.contains(movement.id)
+    }
+
+    /// Archiva o desarchiva un movimiento y refresca el estado local.
+    func toggleArchive(_ movement: Movement) {
+        if archivedIDs.contains(movement.id) {
+            archiveStore.unarchive(id: movement.id)
+        } else {
+            archiveStore.archive(movement)
+        }
+        archivedIDs = archiveStore.archivedIDs()
     }
 
     /// Reprograma la búsqueda con debounce: espera a que el usuario deje de
