@@ -7,5 +7,7 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>La app usa Face ID para proteger el acceso a tus movimientos.</string>
 </dict>
 </plist>
