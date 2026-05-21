@@ -5,9 +5,17 @@ struct MovementsView: View {
     @State private var viewModel = MovementsViewModel()
 
     var body: some View {
+        @Bindable var viewModel = viewModel
         NavigationStack {
-            content
-                .navigationTitle("Movimientos")
+            VStack(spacing: 0) {
+                SearchBar(text: $viewModel.searchText)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+
+                content
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .navigationTitle("Movimientos")
         }
         .task {
             if viewModel.loadState == .idle {

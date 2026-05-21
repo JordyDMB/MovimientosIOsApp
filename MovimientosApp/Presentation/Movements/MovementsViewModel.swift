@@ -1,7 +1,8 @@
+import Foundation
 import Observation
 
-/// Estado y lógica de la pantalla de movimientos: carga inicial, paginación y
-/// scroll infinito.
+/// Estado y lógica de la pantalla de movimientos: carga inicial, paginación,
+/// scroll infinito y búsqueda.
 @Observable
 final class MovementsViewModel {
     /// Estado de la carga principal de la lista.
@@ -16,12 +17,21 @@ final class MovementsViewModel {
     private(set) var loadState: LoadState = .idle
     private(set) var isLoadingNextPage = false
 
+    /// Texto de búsqueda. Al cambiar dispara una nueva consulta con debounce.
+    var searchText: String = "" {
+        didSet {
+            guard searchText != oldValue else { return }
+            scheduleSearch()
+        }
+    }
+
     private let pageSize = 20
     /// Cuántos items antes del final disparan la carga de la siguiente página.
     private let prefetchThreshold = 5
 
     private var currentPage = 0
     private var hasMore = false
+    private var searchTask: Task<Void, Never>?
     private let repository: MovementRepositoryProtocol
 
     init(repository: MovementRepositoryProtocol = MovementRemoteRepository()) {
@@ -70,9 +80,24 @@ final class MovementsViewModel {
         }
     }
 
+    /// Reprograma la búsqueda con debounce: espera a que el usuario deje de
+    /// escribir antes de consultar el API.
+    private func scheduleSearch() {
+        searchTask?.cancel()
+        searchTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(350))
+            guard !Task.isCancelled else { return }
+            await self?.loadInitial()
+        }
+    }
+
     private func fetchPage(_ page: Int) async throws -> PagedResult<Movement> {
-        try await repository.fetchMovements(
-            query: MovementsQuery(page: page, pageSize: pageSize))
+        let trimmed = searchText.trimmingCharacters(in: .whitespaces)
+        return try await repository.fetchMovements(
+            query: MovementsQuery(
+                page: page,
+                pageSize: pageSize,
+                search: trimmed.isEmpty ? nil : trimmed))
     }
 
     /// Traduce un error técnico a un mensaje legible para el usuario.
