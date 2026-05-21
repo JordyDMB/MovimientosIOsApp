@@ -50,7 +50,9 @@ struct MovementsView: View {
             ForEach(viewModel.sections) { section in
                 Section(section.label) {
                     ForEach(section.movements) { movement in
-                        MovementCard(movement: movement)
+                        MovementCard(
+                            movement: movement,
+                            isArchived: viewModel.isArchived(movement))
                             .onAppear {
                                 Task { await viewModel.loadNextPageIfNeeded(currentItem: movement) }
                             }

@@ -3,6 +3,8 @@ import SwiftUI
 /// Tarjeta reutilizable que representa un movimiento dentro de la lista.
 struct MovementCard: View {
     let movement: Movement
+    /// Marca visualmente la fila cuando el movimiento está archivado.
+    var isArchived: Bool = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -12,8 +14,16 @@ struct MovementCard: View {
                 .foregroundStyle(.tertiary)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(movement.counterpartyName)
-                    .font(.body.weight(.medium))
+                HStack(spacing: 4) {
+                    Text(movement.counterpartyName)
+                        .font(.body.weight(.medium))
+                    if isArchived {
+                        Image(systemName: "archivebox.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.orange)
+                            .accessibilityLabel("Archivado")
+                    }
+                }
                 Text(movement.date, format: .dateTime.day().month().hour().minute())
                     .font(.caption)
                     .foregroundStyle(.secondary)

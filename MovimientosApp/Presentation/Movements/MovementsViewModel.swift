@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// Estado y lógica de la pantalla de movimientos: carga inicial, paginación,
-/// scroll infinito, búsqueda y archivado.
+/// scroll infinito, búsqueda, archivado y filtros.
 @Observable
 final class MovementsViewModel {
     /// Estado de la carga principal de la lista.
@@ -25,11 +25,13 @@ final class MovementsViewModel {
         }
     }
 
-    /// Filtro de visualización seleccionado (la lógica de cruce se aplica en FE-11).
+    /// Filtro de visualización seleccionado.
     var selectedFilter: MovementFilter = .todos
 
     /// Ids de los movimientos archivados localmente.
     private(set) var archivedIDs: Set<Int> = []
+    /// Snapshots de los movimientos archivados (fuente del tab "Archivados").
+    private(set) var archivedMovements: [Movement] = []
 
     private let pageSize = 20
     /// Cuántos items antes del final disparan la carga de la siguiente página.
@@ -47,17 +49,32 @@ final class MovementsViewModel {
     ) {
         self.repository = repository
         self.archiveStore = archiveStore
-        self.archivedIDs = archiveStore.archivedIDs()
+        refreshArchived()
     }
 
-    /// `true` cuando la carga terminó correctamente y no hay movimientos.
+    /// Movimientos a mostrar según el filtro seleccionado (decisión D3):
+    /// - Todos: la lista del API.
+    /// - Archivados: los snapshots de Core Data.
+    /// - Desarchivados: la lista del API menos los archivados.
+    var displayedMovements: [Movement] {
+        switch selectedFilter {
+        case .todos:
+            return movements
+        case .archivados:
+            return archivedMovements
+        case .desarchivados:
+            return movements.filter { !archivedIDs.contains($0.id) }
+        }
+    }
+
+    /// `true` cuando la carga terminó y el filtro actual no tiene movimientos.
     var isEmpty: Bool {
-        loadState == .loaded && movements.isEmpty
+        loadState == .loaded && displayedMovements.isEmpty
     }
 
-    /// Los movimientos agrupados en secciones por fecha (regla D1).
+    /// Los movimientos visibles agrupados en secciones por fecha (regla D1).
     var sections: [MovementSection] {
-        movements.groupedIntoSections()
+        displayedMovements.groupedIntoSections()
     }
 
     /// Carga el primer bloque de movimientos (últimos 30 días por defecto).
@@ -104,7 +121,13 @@ final class MovementsViewModel {
         } else {
             archiveStore.archive(movement)
         }
-        archivedIDs = archiveStore.archivedIDs()
+        refreshArchived()
+    }
+
+    /// Relee desde Core Data la lista y los ids de archivados.
+    private func refreshArchived() {
+        archivedMovements = archiveStore.archivedMovements()
+        archivedIDs = Set(archivedMovements.map { $0.id })
     }
 
     /// Reprograma la búsqueda con debounce: espera a que el usuario deje de
