@@ -35,11 +35,15 @@ struct MovementsView: View {
 
     private var movementsList: some View {
         List {
-            ForEach(viewModel.movements) { movement in
-                MovementRow(movement: movement)
-                    .onAppear {
-                        Task { await viewModel.loadNextPageIfNeeded(currentItem: movement) }
+            ForEach(viewModel.sections) { section in
+                Section(section.label) {
+                    ForEach(section.movements) { movement in
+                        MovementRow(movement: movement)
+                            .onAppear {
+                                Task { await viewModel.loadNextPageIfNeeded(currentItem: movement) }
+                            }
                     }
+                }
             }
 
             if viewModel.isLoadingNextPage {

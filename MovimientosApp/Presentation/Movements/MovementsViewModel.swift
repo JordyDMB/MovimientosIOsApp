@@ -33,6 +33,11 @@ final class MovementsViewModel {
         loadState == .loaded && movements.isEmpty
     }
 
+    /// Los movimientos agrupados en secciones por fecha (regla D1).
+    var sections: [MovementSection] {
+        movements.groupedIntoSections()
+    }
+
     /// Carga el primer bloque de movimientos (últimos 30 días por defecto).
     func loadInitial() async {
         loadState = .loading
