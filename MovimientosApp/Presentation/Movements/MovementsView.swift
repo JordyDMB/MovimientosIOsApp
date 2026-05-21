@@ -38,7 +38,7 @@ struct MovementsView: View {
             ForEach(viewModel.sections) { section in
                 Section(section.label) {
                     ForEach(section.movements) { movement in
-                        MovementRow(movement: movement)
+                        MovementCard(movement: movement)
                             .onAppear {
                                 Task { await viewModel.loadNextPageIfNeeded(currentItem: movement) }
                             }
@@ -68,25 +68,5 @@ struct MovementsView: View {
             .buttonStyle(.borderedProminent)
         }
         .padding(32)
-    }
-}
-
-/// Fila básica de movimiento. Se reemplaza por el componente Card en FE-07.
-private struct MovementRow: View {
-    let movement: Movement
-
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(movement.counterpartyName)
-                Text(movement.date, format: .dateTime.day().month().year())
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-            Text(movement.amount, format: .currency(code: movement.currency))
-                .font(.body.weight(.medium))
-        }
-        .padding(.vertical, 4)
     }
 }
