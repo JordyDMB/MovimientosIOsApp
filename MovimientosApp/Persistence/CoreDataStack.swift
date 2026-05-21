@@ -24,7 +24,7 @@ final class CoreDataStack {
     var viewContext: NSManagedObjectContext { container.viewContext }
 
     /// Construye el modelo: una entidad `ArchivedMovement` con el snapshot
-    /// completo del movimiento (decisión D3).
+    /// completo del movimiento.
     private static func makeModel() -> NSManagedObjectModel {
         let entity = NSEntityDescription()
         entity.name = "ArchivedMovement"

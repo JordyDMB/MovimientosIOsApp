@@ -92,7 +92,7 @@ recarga desde la página 1 sin ocultar la lista.
 ## Cómo funciona la persistencia local de archivados
 
 Al archivar un movimiento (swipe), se guarda en **Core Data** el **snapshot
-completo** del movimiento (decisión D3), no solo su id. Así el tab "Archivados"
+completo** del movimiento, no solo su id. Así el tab "Archivados"
 se renderiza directamente desde Core Data, sin depender de qué páginas del API
 estén cargadas en memoria. Al desarchivar, el registro se elimina. Filtros:
 
@@ -102,7 +102,7 @@ estén cargadas en memoria. Al desarchivar, el registro se elimina. Filtros:
 
 ## Agrupación por fecha
 
-La calcula el **backend** (regla D1): cada movimiento llega con `groupKey` y
+La calcula el **backend**: cada movimiento llega con `groupKey` y
 `groupLabel`. El cliente solo dibuja un encabezado de sección cuando el
 `groupKey` cambia entre dos items consecutivos; las secciones vacías no se
 muestran.
@@ -132,4 +132,4 @@ Siguientes pasos para 50.000+:
 
 ## Estado
 
-App completa: tareas `FE-01` a `FE-17` del backlog implementadas y probadas.
+La app está completa y probada.

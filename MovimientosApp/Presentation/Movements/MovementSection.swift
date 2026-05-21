@@ -1,5 +1,5 @@
 /// Sección de la lista de movimientos: un bloque de movimientos consecutivos
-/// que comparten el mismo bucket de agrupación (regla D1).
+/// que comparten el mismo bucket de agrupación.
 struct MovementSection: Identifiable {
     let key: Int
     let label: String
@@ -13,7 +13,7 @@ extension Array where Element == Movement {
     ///
     /// La lista llega ordenada por fecha descendente y con el bucket ya calculado
     /// por el backend, así que cada bucket forma un único bloque contiguo. Las
-    /// secciones sin movimientos simplemente no se generan (D2).
+    /// secciones sin movimientos simplemente no se generan.
     func groupedIntoSections() -> [MovementSection] {
         var sections: [MovementSection] = []
         for movement in self {

@@ -1,7 +1,7 @@
 import CoreData
 
 /// Objeto gestionado por Core Data que guarda el snapshot completo de un
-/// movimiento archivado (decisión D3).
+/// movimiento archivado.
 @objc(ArchivedMovementEntity)
 final class ArchivedMovementEntity: NSManagedObject {
     @NSManaged var id: Int64

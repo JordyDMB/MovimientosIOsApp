@@ -15,7 +15,7 @@ extension MovementDirection {
     }
 }
 
-/// Bucket de agrupación por fecha, calculado por el backend (regla D1).
+/// Bucket de agrupación por fecha, calculado por el backend.
 struct MovementGroup: Equatable {
     /// Clave de orden: 0 = Hoy, 1 = Esta semana … (mayor = más antiguo).
     let key: Int

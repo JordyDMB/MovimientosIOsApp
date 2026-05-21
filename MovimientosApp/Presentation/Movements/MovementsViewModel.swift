@@ -56,7 +56,7 @@ final class MovementsViewModel {
         refreshArchived()
     }
 
-    /// Movimientos a mostrar según el filtro seleccionado (decisión D3):
+    /// Movimientos a mostrar según el filtro seleccionado:
     /// - Todos: la lista del API.
     /// - Archivados: los snapshots de Core Data.
     /// - Desarchivados: la lista del API menos los archivados.
@@ -76,7 +76,7 @@ final class MovementsViewModel {
         loadState == .loaded && displayedMovements.isEmpty
     }
 
-    /// Los movimientos visibles agrupados en secciones por fecha (regla D1).
+    /// Los movimientos visibles agrupados en secciones por fecha.
     var sections: [MovementSection] {
         displayedMovements.groupedIntoSections()
     }
