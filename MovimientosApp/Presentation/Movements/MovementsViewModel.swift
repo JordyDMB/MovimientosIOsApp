@@ -91,6 +91,20 @@ final class MovementsViewModel {
         }
     }
 
+    /// Recarga desde la primera página sin ocultar la lista (pull to refresh).
+    func refresh() async {
+        do {
+            let result = try await fetchPage(1)
+            movements = result.items
+            currentPage = result.currentPage
+            hasMore = result.hasMore
+            loadState = .loaded
+            refreshArchived()
+        } catch {
+            loadState = .failed(message: Self.message(for: error))
+        }
+    }
+
     /// Carga la siguiente página cuando el usuario se acerca al final de la lista.
     func loadNextPageIfNeeded(currentItem: Movement) async {
         guard loadState == .loaded, hasMore, !isLoadingNextPage else { return }

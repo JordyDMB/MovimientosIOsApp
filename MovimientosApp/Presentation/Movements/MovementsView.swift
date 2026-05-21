@@ -80,6 +80,9 @@ struct MovementsView: View {
             }
         }
         .listStyle(.plain)
+        .refreshable {
+            await viewModel.refresh()
+        }
     }
 
     private func retryableMessage(_ message: String) -> some View {
