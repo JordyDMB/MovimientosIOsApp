@@ -91,7 +91,7 @@ final class MovementsViewModel {
             hasMore = result.hasMore
             loadState = .loaded
         } catch {
-            loadState = .failed(message: Self.message(for: error))
+            loadState = .failed(message: userFacingMessage(for: error))
         }
     }
 
@@ -105,7 +105,7 @@ final class MovementsViewModel {
             loadState = .loaded
             refreshArchived()
         } catch {
-            loadState = .failed(message: Self.message(for: error))
+            loadState = .failed(message: userFacingMessage(for: error))
         }
     }
 
@@ -183,21 +183,6 @@ final class MovementsViewModel {
                 dateTo: dateTo,
                 search: trimmed.isEmpty ? nil : trimmed))
     }
-
-    /// Traduce un error técnico a un mensaje legible para el usuario.
-    private static func message(for error: Error) -> String {
-        guard let apiError = error as? APIError else {
-            return "Ocurrió un error inesperado."
-        }
-        switch apiError {
-        case .unreachable:
-            return "No se pudo conectar con el servidor. Revisa tu conexión."
-        case .server(let code):
-            return "El servidor respondió con un error (\(code))."
-        case .notFound:
-            return "No se encontró la información solicitada."
-        case .decoding:
-            return "La respuesta del servidor no se pudo procesar."
-        }
-    }
 }
+
+
