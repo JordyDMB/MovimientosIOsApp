@@ -39,10 +39,6 @@ struct MovementCard: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-
-            Image(systemName: "chevron.right")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
         }
         .padding(.vertical, 6)
     }

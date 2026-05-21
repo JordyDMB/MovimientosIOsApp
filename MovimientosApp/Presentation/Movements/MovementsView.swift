@@ -20,6 +20,9 @@ struct MovementsView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .navigationTitle("Movimientos")
+            .navigationDestination(for: Int.self) { movementID in
+                MovementDetailView(movementID: movementID)
+            }
         }
         .task {
             if viewModel.loadState == .idle {
@@ -50,23 +53,25 @@ struct MovementsView: View {
             ForEach(viewModel.sections) { section in
                 Section(section.label) {
                     ForEach(section.movements) { movement in
-                        MovementCard(
-                            movement: movement,
-                            isArchived: viewModel.isArchived(movement))
-                            .onAppear {
-                                Task { await viewModel.loadNextPageIfNeeded(currentItem: movement) }
+                        NavigationLink(value: movement.id) {
+                            MovementCard(
+                                movement: movement,
+                                isArchived: viewModel.isArchived(movement))
+                        }
+                        .onAppear {
+                            Task { await viewModel.loadNextPageIfNeeded(currentItem: movement) }
+                        }
+                        .swipeActions(edge: .trailing) {
+                            Button {
+                                viewModel.toggleArchive(movement)
+                            } label: {
+                                Label(
+                                    viewModel.isArchived(movement) ? "Desarchivar" : "Archivar",
+                                    systemImage: viewModel.isArchived(movement)
+                                        ? "tray.and.arrow.up" : "archivebox")
                             }
-                            .swipeActions(edge: .trailing) {
-                                Button {
-                                    viewModel.toggleArchive(movement)
-                                } label: {
-                                    Label(
-                                        viewModel.isArchived(movement) ? "Desarchivar" : "Archivar",
-                                        systemImage: viewModel.isArchived(movement)
-                                            ? "tray.and.arrow.up" : "archivebox")
-                                }
-                                .tint(viewModel.isArchived(movement) ? .orange : .blue)
-                            }
+                            .tint(viewModel.isArchived(movement) ? .orange : .blue)
+                        }
                     }
                 }
             }
