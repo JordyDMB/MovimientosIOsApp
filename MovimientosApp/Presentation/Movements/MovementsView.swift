@@ -10,6 +10,10 @@ struct MovementsView: View {
             VStack(spacing: 0) {
                 SearchBar(text: $viewModel.searchText)
                     .padding(.horizontal)
+                    .padding(.top, 8)
+
+                FilterTabs(selection: $viewModel.selectedFilter)
+                    .padding(.horizontal)
                     .padding(.vertical, 8)
 
                 content

@@ -25,6 +25,9 @@ final class MovementsViewModel {
         }
     }
 
+    /// Filtro de visualización seleccionado (la lógica de cruce se aplica en FE-11).
+    var selectedFilter: MovementFilter = .todos
+
     private let pageSize = 20
     /// Cuántos items antes del final disparan la carga de la siguiente página.
     private let prefetchThreshold = 5
